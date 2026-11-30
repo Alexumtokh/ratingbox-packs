@@ -1,7 +1,127 @@
 {
-  "generated": 1796067784,
+  "generated": 1796068891,
   "format": 2,
   "files": [
+    {
+      "id": "mabdaul_q_grammar",
+      "version": 1,
+      "file": "mabdaul_q_grammar.ndjson.gz",
+      "sha256": "3cede3423887d6508d2a9cbfe5f7f70cd9704664fe698cffca41c884566f6680",
+      "size": 198867,
+      "kind": "questions",
+      "book_id": "61a8e7da-c924-4be9-a100-5352c18b1401",
+      "feature": 5,
+      "title": "Мабдаул қироа 1",
+      "legacy": {
+        "id": "mabdaul_q_grammar.json",
+        "sha256": "d1a1d69b4d1c8294a21ec8df894837126b2acd0d04457b7c1a98c599aac88296"
+      }
+    },
+    {
+      "id": "mabdaul_q_translation",
+      "version": 1,
+      "file": "mabdaul_q_translation.ndjson.gz",
+      "sha256": "a9398cd00ef81deb73349e9e85c4c78930c4091e15b8587362f2103f8bb544f0",
+      "size": 384920,
+      "kind": "questions",
+      "book_id": "61a8e7da-c924-4be9-a100-5352c18b1401",
+      "feature": 2,
+      "title": "Мабдаул қироа 1",
+      "legacy": {
+        "id": "mabdaul_q_translation.json",
+        "sha256": "11aa14a7136ba9ac618e7ec747ad6f922fc5b2b172c242124393685e1b487ffe"
+      }
+    },
+    {
+      "id": "siyrat_q_meaning",
+      "version": 1,
+      "file": "siyrat_q_meaning.ndjson.gz",
+      "sha256": "69d50b9228964eb3c536ee26ef848a80f253d5b41386405c4b899794108eeaba",
+      "size": 200480,
+      "kind": "questions",
+      "book_id": "4622a66c-278a-4acf-a80c-930239a01570",
+      "feature": 1,
+      "title": "السيرة النبوية",
+      "legacy": {
+        "id": "siyrat_q_meaning.json",
+        "sha256": "864fe70fb56d0d2d26465d730aecc466450954b8cfc8a534acca756bd1b114a0"
+      }
+    },
+    {
+      "id": "siyrat_q_reading",
+      "version": 1,
+      "file": "siyrat_q_reading.ndjson.gz",
+      "sha256": "bb784fb070d6fe2cda8ff8cc5a45ee21ed1af42ff001215cb7246b76ccc62701",
+      "size": 159779,
+      "kind": "questions",
+      "book_id": "4622a66c-278a-4acf-a80c-930239a01570",
+      "feature": 3,
+      "title": "السيرة النبوية",
+      "legacy": {
+        "id": "siyrat_q_reading.json",
+        "sha256": "8b31629b9595eccedfc926875d29419ac20503a19321aca61d323882eab6190c"
+      }
+    },
+    {
+      "id": "siyrat_q_translation",
+      "version": 1,
+      "file": "siyrat_q_translation.ndjson.gz",
+      "sha256": "ec5d942cac54678a52fc8c4166ef2d448512accfc4c9c847106d428f49f848af",
+      "size": 208197,
+      "kind": "questions",
+      "book_id": "4622a66c-278a-4acf-a80c-930239a01570",
+      "feature": 2,
+      "title": "السيرة النبوية",
+      "legacy": {
+        "id": "siyrat_q_translation.json",
+        "sha256": "4d1c5b20f30f534545463096501e301d8602bb2ea0ea25d8aaec4b0841681a0f"
+      }
+    },
+    {
+      "id": "test",
+      "version": 1,
+      "file": "test.ndjson.gz",
+      "sha256": "730c5a3f93f2e3eb361283d4fa2f99240250d1b9a48baf3e15273bb5fca45537",
+      "size": 2342,
+      "kind": "questions",
+      "book_id": "449f9853-5faa-404c-8d0d-1b0622488c1e",
+      "feature": 1,
+      "title": "Kitob nomi",
+      "legacy": {
+        "id": "test",
+        "sha256": "02e23189080bee7a6ccca3c2c9f11057acfcbd3421a562fe58205943244e6527"
+      }
+    },
+    {
+      "id": "mabdaul_qiroa_1",
+      "version": 1,
+      "file": "mabdaul_qiroa_1.ndjson.gz",
+      "sha256": "dce8e339fd9bc8a167ce5afcce7873affe2f4c77b7a85083b3962b8d59dddef4",
+      "size": 108278,
+      "kind": "book",
+      "book_id": "61a8e7da-c924-4be9-a100-5352c18b1401",
+      "book_title": "Мабдаул қироа 1",
+      "title": "Мабдаул қироа 1",
+      "legacy": {
+        "id": "mabdaul_qiroa_1",
+        "sha256": "1aade2a253390238f4e87f39614ff515272e234f8e35bde4f982569a0e58f7af"
+      }
+    },
+    {
+      "id": "siyrat",
+      "version": 1,
+      "file": "siyrat.ndjson.gz",
+      "sha256": "b13160a27b2544dc27a89142de040c4f69b67e944039eefb0f794acea2e722c9",
+      "size": 65707,
+      "kind": "book",
+      "book_id": "4622a66c-278a-4acf-a80c-930239a01570",
+      "book_title": "السيرة النبوية",
+      "title": "السيرة النبوية",
+      "legacy": {
+        "id": "siyrat",
+        "sha256": "2a0fc8a556160124f9787cad72afaa1ac0f742bff2383a7568f8a76e31adc1a9"
+      }
+    },
     {
       "id": "dict_ar_uz",
       "version": 1,
