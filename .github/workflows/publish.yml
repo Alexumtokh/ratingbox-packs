@@ -30,20 +30,23 @@ jobs:
       - uses: actions/checkout@v4
 
       # Also copies every pack (packs/, packs/questions/, packs/books/) to out/.
+      # manifest.json: old .json/.zip packs (older apps); manifest.v2.json:
+      # format 2 .ndjson.gz packs (new apps), see scripts/build_manifest_v2.py.
       - name: Build manifest
         run: |
           python3 scripts/build_manifest.py packs manifest.json out
-          cp manifest.json out/
+          python3 scripts/build_manifest_v2.py packs manifest.v2.json out
+          cp manifest.json manifest.v2.json out/
           ls -l out
 
-      # Pack files go first, manifest.json last, so the manifest never
+      # Pack files go first, the manifests last, so a manifest never
       # points to a file that is not uploaded yet.
       - name: GitHub release
         run: |
           gh release view packs >/dev/null 2>&1 ||
             gh release create packs --title "Packs" --notes "Savollar paketlari" --latest=false
-          find out -type f ! -name manifest.json -print0 | xargs -0 -r gh release upload packs --clobber
-          gh release upload packs out/manifest.json --clobber
+          find out -type f ! -name 'manifest*.json' -print0 | xargs -0 -r gh release upload packs --clobber
+          gh release upload packs out/manifest.json out/manifest.v2.json --clobber
           gh release view packs --json assets -q '.assets[].name' | while IFS= read -r a; do
             [ -e "out/$a" ] || gh release delete-asset packs "$a" -y
           done
@@ -55,7 +58,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir site && cp out/* site/
-          printf '/manifest.json\n  Cache-Control: no-cache\n' > site/_headers
+          printf '/manifest.json\n  Cache-Control: no-cache\n/manifest.v2.json\n  Cache-Control: no-cache\n' > site/_headers
           echo '<!doctype html><title>RatingBox packs</title>' > site/index.html
           (cd site && zip -qr ../site.zip .)
           unzip -l site.zip
@@ -76,14 +79,15 @@ jobs:
               "https://gitlab.com/api/v4/projects/$GITLAB_PROJECT_ID/packages/generic/packs/latest/$(basename "$1")"
             echo "  $(basename "$1")"
           }
-          for f in out/*; do [ "$(basename "$f")" = manifest.json ] || up "$f"; done
+          for f in out/*; do case "$(basename "$f")" in manifest*.json) ;; *) up "$f" ;; esac; done
           up out/manifest.json
+          up out/manifest.v2.json
 
       - name: Save manifest
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add manifest.json
+          git add manifest.json manifest.v2.json
           git diff --cached --quiet && exit 0
           git commit -m "Update manifest"
           git pull --rebase
