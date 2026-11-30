@@ -1,5 +1,32 @@
 {
-  "generated": 1796063015,
+  "generated": 1796067784,
   "format": 2,
-  "files": []
+  "files": [
+    {
+      "id": "dict_ar_uz",
+      "version": 1,
+      "file": "dict_ar_uz.ndjson.gz",
+      "sha256": "b060025e5583895b74753f010f3223fc9cc9780077e6ca5e988ab6ab6360f888",
+      "size": 2199607,
+      "kind": "dict",
+      "title": "Арабча-ўзбекча луғат",
+      "legacy": {
+        "id": "dict_ar_uz.json",
+        "sha256": "236fb245f1333e4b2d05c29335e0f2e8311bddf4e0158b0a9bc58b6fbab4e4f2"
+      }
+    },
+    {
+      "id": "dict_uz_ar",
+      "version": 1,
+      "file": "dict_uz_ar.ndjson.gz",
+      "sha256": "063afee91d857eb3082e84cbaa7a1e0e82ae7ac427e68649a4db3d6e2f51c655",
+      "size": 624722,
+      "kind": "dict",
+      "title": "Ўзбекча-арабча луғат",
+      "legacy": {
+        "id": "dict_uz_ar.json",
+        "sha256": "3627d388621bf871b906c2c457c742ff42d2a87bdd295a9b85212ee853ac42da"
+      }
+    }
+  ]
 }
