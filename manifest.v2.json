@@ -1,5 +1,5 @@
 {
-  "generated": 1796068891,
+  "generated": 1796371637,
   "format": 2,
   "files": [
     {
@@ -64,18 +64,14 @@
     },
     {
       "id": "siyrat_q_translation",
-      "version": 1,
+      "version": 2,
       "file": "siyrat_q_translation.ndjson.gz",
-      "sha256": "ec5d942cac54678a52fc8c4166ef2d448512accfc4c9c847106d428f49f848af",
-      "size": 208197,
+      "sha256": "236a9cafaf6fce49af24f64becc5c1103f24252b124d3a6d4044108d4f295590",
+      "size": 356578,
       "kind": "questions",
       "book_id": "4622a66c-278a-4acf-a80c-930239a01570",
       "feature": 2,
-      "title": "السيرة النبوية",
-      "legacy": {
-        "id": "siyrat_q_translation.json",
-        "sha256": "4d1c5b20f30f534545463096501e301d8602bb2ea0ea25d8aaec4b0841681a0f"
-      }
+      "title": "السيرة النبوية"
     },
     {
       "id": "test",
