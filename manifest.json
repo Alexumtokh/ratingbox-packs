@@ -1,5 +1,5 @@
 {
-  "generated": 1796371636,
+  "generated": 1796667972,
   "files": [
     {
       "id": "mabdaul_q_grammar.json",
@@ -15,6 +15,14 @@
       "file": "mabdaul_q_translation.json.zip",
       "sha256": "11aa14a7136ba9ac618e7ec747ad6f922fc5b2b172c242124393685e1b487ffe",
       "size": 433706,
+      "kind": "questions"
+    },
+    {
+      "id": "rahiq_q_meaning.json",
+      "version": 1,
+      "file": "rahiq_q_meaning.json.zip",
+      "sha256": "e46ef16d45efaac6f565e7849225d7aa29606eec3e5c7b4d35b9fe22d6cb3219",
+      "size": 367066,
       "kind": "questions"
     },
     {
@@ -55,6 +63,14 @@
       "file": "mabdaul_qiroa_1.json",
       "sha256": "1aade2a253390238f4e87f39614ff515272e234f8e35bde4f982569a0e58f7af",
       "size": 640364,
+      "kind": "book"
+    },
+    {
+      "id": "rahiq",
+      "version": 1,
+      "file": "rahiq.json",
+      "sha256": "bb5e0ef968d7d83f9fe67feb7fa3942ebfefdc1305bfc7354cd67bee12984e40",
+      "size": 3109905,
       "kind": "book"
     },
     {

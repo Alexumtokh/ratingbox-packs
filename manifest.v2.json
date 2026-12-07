@@ -1,5 +1,5 @@
 {
-  "generated": 1796371637,
+  "generated": 1796667972,
   "format": 2,
   "files": [
     {
@@ -30,6 +30,21 @@
       "legacy": {
         "id": "mabdaul_q_translation.json",
         "sha256": "11aa14a7136ba9ac618e7ec747ad6f922fc5b2b172c242124393685e1b487ffe"
+      }
+    },
+    {
+      "id": "rahiq_q_meaning",
+      "version": 1,
+      "file": "rahiq_q_meaning.ndjson.gz",
+      "sha256": "ebd7e07d8e6770a81a411915b2f53586481fa38cdcd68b77e1deae995044a30d",
+      "size": 336335,
+      "kind": "questions",
+      "book_id": "8d3c1f52-6b7e-4a8e-9f41-2c5d7e0a9b63",
+      "feature": 1,
+      "title": "Ар-Раҳиқул махтум",
+      "legacy": {
+        "id": "rahiq_q_meaning.json",
+        "sha256": "e46ef16d45efaac6f565e7849225d7aa29606eec3e5c7b4d35b9fe22d6cb3219"
       }
     },
     {
@@ -101,6 +116,24 @@
       "legacy": {
         "id": "mabdaul_qiroa_1",
         "sha256": "1aade2a253390238f4e87f39614ff515272e234f8e35bde4f982569a0e58f7af"
+      }
+    },
+    {
+      "id": "rahiq",
+      "version": 1,
+      "file": "rahiq.ndjson.gz",
+      "sha256": "96c4f442a55f74b748a1c5ecc224b8a7d93f16e7bc63e10ee4a4cd9f10e490d8",
+      "size": 621324,
+      "kind": "book",
+      "book_id": "8d3c1f52-6b7e-4a8e-9f41-2c5d7e0a9b63",
+      "book_title": "Ар-Раҳиқул махтум",
+      "folder": [
+        "Сийрат"
+      ],
+      "title": "Ар-Раҳиқул махтум",
+      "legacy": {
+        "id": "rahiq",
+        "sha256": "bb5e0ef968d7d83f9fe67feb7fa3942ebfefdc1305bfc7354cd67bee12984e40"
       }
     },
     {
