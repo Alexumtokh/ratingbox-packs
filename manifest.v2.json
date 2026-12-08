@@ -1,5 +1,5 @@
 {
-  "generated": 1796668281,
+  "generated": 1796720467,
   "format": 2,
   "files": [
     {
@@ -34,17 +34,17 @@
     },
     {
       "id": "rahiq_q_meaning",
-      "version": 1,
+      "version": 2,
       "file": "rahiq_q_meaning.ndjson.gz",
-      "sha256": "ebd7e07d8e6770a81a411915b2f53586481fa38cdcd68b77e1deae995044a30d",
-      "size": 336335,
+      "sha256": "8a8bff3076120850e609096b3917a7ffab4e1aec5e28c0ff67244730308d272b",
+      "size": 500074,
       "kind": "questions",
       "book_id": "8d3c1f52-6b7e-4a8e-9f41-2c5d7e0a9b63",
       "feature": 1,
       "title": "Ар-Раҳиқул махтум",
       "legacy": {
         "id": "rahiq_q_meaning.json",
-        "sha256": "e46ef16d45efaac6f565e7849225d7aa29606eec3e5c7b4d35b9fe22d6cb3219"
+        "sha256": "510b782a6bb60172fb0beb430ad7fc1353255c313464c731e4a8fbf6e8e716f2"
       }
     },
     {
@@ -120,10 +120,10 @@
     },
     {
       "id": "rahiq",
-      "version": 2,
+      "version": 3,
       "file": "rahiq.ndjson.gz",
-      "sha256": "207193c581efffadae73bbe3579dc530dcd4e2a8e400664c49f4b125f92c81fe",
-      "size": 621321,
+      "sha256": "4b6622a77c7da1885fefd3d809ffcdcbc211e65fb8e8cb434b79f1263cc476c6",
+      "size": 912987,
       "kind": "book",
       "book_id": "8d3c1f52-6b7e-4a8e-9f41-2c5d7e0a9b63",
       "book_title": "Ар-Раҳиқул махтум",
@@ -133,7 +133,7 @@
       "title": "Ар-Раҳиқул махтум",
       "legacy": {
         "id": "rahiq",
-        "sha256": "bb6f0b47c8f3f10ee03343c95ec69f266f678406f5518b9a49db3b53c30d14ab"
+        "sha256": "7657e2495fd2b5ecc13f15f6fb5da7629130b5440d2595f05c6769ce574b070e"
       }
     },
     {
