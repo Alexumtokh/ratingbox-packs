@@ -1,5 +1,5 @@
 {
-  "generated": 1796732410,
+  "generated": 1796817051,
   "files": [
     {
       "id": "mabdaul_q_grammar.json",
@@ -79,6 +79,14 @@
       "file": "siyrat.json",
       "sha256": "2a0fc8a556160124f9787cad72afaa1ac0f742bff2383a7568f8a76e31adc1a9",
       "size": 266154,
+      "kind": "book"
+    },
+    {
+      "id": "zikr",
+      "version": 1,
+      "file": "zikr.json",
+      "sha256": "92d1de39a79fbf0fbc1a53fe9dcf53438ad2dc589f4183244f0cde4ad44a4b02",
+      "size": 54434,
       "kind": "book"
     },
     {
