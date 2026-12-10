@@ -1,0 +1,65 @@
+# Any change in whisper/ uploads its files + whisper_manifest.json to the
+# release "whisper". The "packs" release and packs/ are not touched.
+name: Publish whisper
+
+on:
+  push:
+    branches: [main]
+    paths: ["whisper/**", ".github/workflows/whisper.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-whisper
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release
+        run: |
+          gh release view whisper >/dev/null 2>&1 ||
+            gh release create whisper --title "Whisper" --notes "Whisper modellari" --latest=false
+
+      # version +1 only when a file's sha256 changed (old manifest from the release).
+      - name: Manifest
+        run: |
+          gh release download whisper -p whisper_manifest.json -O old.json 2>/dev/null ||
+            echo '{"files":[]}' > old.json
+          python3 - <<'EOF'
+          import hashlib, json, os
+          old = {e["file"]: e for e in json.load(open("old.json")).get("files", [])}
+          files = []
+          for name in sorted(os.listdir("whisper")):
+              path = os.path.join("whisper", name)
+              if name.startswith(".") or not os.path.isfile(path):
+                  continue
+              h, size = hashlib.sha256(), 0
+              with open(path, "rb") as f:
+                  for chunk in iter(lambda: f.read(1 << 20), b""):
+                      h.update(chunk); size += len(chunk)
+              sha = h.hexdigest()
+              prev = old.get(name)
+              version = 1 if not prev else prev["version"] + (prev["sha256"] != sha)
+              files.append({"id": os.path.splitext(name)[0], "file": name,
+                            "version": version, "sha256": sha, "size": size})
+          json.dump({"files": files}, open("whisper_manifest.json", "w"), indent=1)
+          print(json.dumps(files, indent=1))
+          EOF
+
+      # Files first, the manifest last; assets no longer in whisper/ are deleted.
+      - name: Upload
+        run: |
+          find whisper -maxdepth 1 -type f ! -name '.*' -print0 |
+            xargs -0 -r gh release upload whisper --clobber
+          gh release upload whisper whisper_manifest.json --clobber
+          gh release view whisper --json assets -q '.assets[].name' | while IFS= read -r a; do
+            [ "$a" = whisper_manifest.json ] || [ -e "whisper/$a" ] || gh release delete-asset whisper "$a" -y
+          done
