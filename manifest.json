@@ -1,5 +1,5 @@
 {
-  "generated": 1797055906,
+  "generated": 1797058045,
   "files": [
     {
       "id": "mabdaul_q_grammar.json",
@@ -27,10 +27,10 @@
     },
     {
       "id": "siyrat_q_meaning.json",
-      "version": 1,
+      "version": 2,
       "file": "siyrat_q_meaning.json.zip",
-      "sha256": "864fe70fb56d0d2d26465d730aecc466450954b8cfc8a534acca756bd1b114a0",
-      "size": 221397,
+      "sha256": "dd646f82d0d53138bb21b30ce909bdb45e2eb7b83ded71623baa2203ec3f2829",
+      "size": 221393,
       "kind": "questions"
     },
     {
