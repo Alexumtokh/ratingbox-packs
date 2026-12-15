@@ -1,5 +1,5 @@
 {
-  "generated": 1797058149,
+  "generated": 1797366065,
   "format": 2,
   "files": [
     {
@@ -49,9 +49,9 @@
     },
     {
       "id": "siyrat_q_meaning",
-      "version": 3,
+      "version": 4,
       "file": "siyrat_q_meaning.ndjson.gz",
-      "sha256": "0400855e3f15007fd941e2836385abc616f2667d4053c12000cdddc9d5ef5cd6",
+      "sha256": "1c56241bd79d1e3a33769b4cc4ecac39c54df77d8da650caf2c0865508d9ee8e",
       "size": 200477,
       "kind": "questions",
       "book_id": "4622a66c-278a-4acf-a80c-930239a01570",
@@ -59,7 +59,7 @@
       "title": "السيرة النبوية",
       "legacy": {
         "id": "siyrat_q_meaning.json",
-        "sha256": "319de61a95ccd92e8a5d668d67156434816e077f35b283753be0bbf30644ee11"
+        "sha256": "1447230822fbe899d99d2453a1d66e325efebb34ae356048109fe11562e17c6c"
       }
     },
     {
@@ -152,11 +152,11 @@
       }
     },
     {
-      "id": "zikr",
+      "id": "zikr_namoz",
       "version": 1,
-      "file": "zikr.ndjson.gz",
-      "sha256": "c8150d08fff422a972d74d7951c7b386e1844476a7beded79815533b587c9f56",
-      "size": 9827,
+      "file": "zikr_namoz.ndjson.gz",
+      "sha256": "66e51f748fe52afd933ddcfd1ee26eee24dba969175629e4619d7eceff119c55",
+      "size": 9560,
       "kind": "book",
       "book_id": "3b8cebae-c7b2-42a8-a441-f42c46c126a9",
       "book_title": "Намоздаги зикрлар",
@@ -165,8 +165,8 @@
       ],
       "title": "Намоздаги зикрлар",
       "legacy": {
-        "id": "zikr",
-        "sha256": "92d1de39a79fbf0fbc1a53fe9dcf53438ad2dc589f4183244f0cde4ad44a4b02"
+        "id": "zikr_namoz",
+        "sha256": "45a26b5b0b5a3d821643aa39955a9f3b7d2e9ed69f291ec8d1f26ebc90e5eda3"
       }
     },
     {
