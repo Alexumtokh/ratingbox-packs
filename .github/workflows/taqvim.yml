@@ -1,0 +1,73 @@
+# Any change in packs/taqvim/ uploads its *.ndjson.gz + taqvim_manifest.json
+# to the release "taqvim" (Taqvim app: translations, tafsirs, zikr, duas).
+# "Publish packs" ignores packs/taqvim/ (not one of its folders), and this
+# workflow never touches the "packs" release.
+name: Publish taqvim
+
+on:
+  push:
+    branches: [main]
+    paths: ["packs/taqvim/**", ".github/workflows/taqvim.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-taqvim
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release
+        run: |
+          gh release view taqvim >/dev/null 2>&1 ||
+            gh release create taqvim --title "Taqvim" --notes "Taqvim kitoblari" --latest=false
+
+      # Each entry carries the header (first line) of its file, so the app
+      # knows title/kind/lang without a download. version +1 only when the
+      # file's sha256 changed (old manifest from the release).
+      - name: Manifest
+        run: |
+          gh release download taqvim -p taqvim_manifest.json -O old.json 2>/dev/null ||
+            echo '{"files":[]}' > old.json
+          python3 - <<'EOF'
+          import gzip, hashlib, json, os, time
+          d = "packs/taqvim"
+          old = {e["id"]: e for e in json.load(open("old.json")).get("files", [])}
+          files = []
+          for name in sorted(os.listdir(d)):
+              if not name.endswith(".ndjson.gz"):
+                  continue
+              data = open(os.path.join(d, name), "rb").read()
+              with gzip.open(os.path.join(d, name), "rt", encoding="utf-8") as g:
+                  head = json.loads(g.readline())
+              fid = name[: -len(".ndjson.gz")]
+              if head.get("id") != fid:
+                  raise SystemExit(f"{name}: header id {head.get('id')!r} != {fid!r}")
+              sha = hashlib.sha256(data).hexdigest()
+              prev = old.get(fid)
+              version = 1 if not prev else prev["version"] + (prev["sha256"] != sha)
+              files.append({"id": fid, "file": name, "version": version,
+                            "sha256": sha, "size": len(data),
+                            **{k: head[k] for k in ("title", "kind", "lang", "count") if k in head}})
+          json.dump({"generated": int(time.time()), "files": files},
+                    open("taqvim_manifest.json", "w"), ensure_ascii=False, indent=1)
+          print(json.dumps(files, ensure_ascii=False, indent=1))
+          EOF
+
+      # Files first, the manifest last; assets no longer in packs/taqvim/ are deleted.
+      - name: Upload
+        run: |
+          find packs/taqvim -maxdepth 1 -type f -name '*.ndjson.gz' -print0 |
+            xargs -0 -r gh release upload taqvim --clobber
+          gh release upload taqvim taqvim_manifest.json --clobber
+          gh release view taqvim --json assets -q '.assets[].name' | while IFS= read -r a; do
+            [ "$a" = taqvim_manifest.json ] || [ -e "packs/taqvim/$a" ] || gh release delete-asset taqvim "$a" -y
+          done
