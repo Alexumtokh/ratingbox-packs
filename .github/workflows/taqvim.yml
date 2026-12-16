@@ -1,5 +1,6 @@
-# Any change in packs/taqvim/ uploads its *.ndjson.gz + taqvim_manifest.json
-# to the release "taqvim" (Taqvim app: translations, tafsirs, zikr, duas).
+# Any change in packs/taqvim/ uploads its *.ndjson.gz / *.tar.gz +
+# taqvim_manifest.json to the release "taqvim" (Taqvim app: translations,
+# tafsirs, zikr, duas; qcf_v1.tar.gz = QCF V1 mushaf page fonts).
 # "Publish packs" ignores packs/taqvim/ (not one of its folders), and this
 # workflow never touches the "packs" release.
 name: Publish taqvim
@@ -43,14 +44,17 @@ jobs:
           old = {e["id"]: e for e in json.load(open("old.json")).get("files", [])}
           files = []
           for name in sorted(os.listdir(d)):
-              if not name.endswith(".ndjson.gz"):
+              if name.endswith(".ndjson.gz"):
+                  fid = name[: -len(".ndjson.gz")]
+                  with gzip.open(os.path.join(d, name), "rt", encoding="utf-8") as g:
+                      head = json.loads(g.readline())
+                  if head.get("id") != fid:
+                      raise SystemExit(f"{name}: header id {head.get('id')!r} != {fid!r}")
+              elif name.endswith(".tar.gz"):
+                  fid, head = name[: -len(".tar.gz")], {"kind": "archive"}
+              else:
                   continue
               data = open(os.path.join(d, name), "rb").read()
-              with gzip.open(os.path.join(d, name), "rt", encoding="utf-8") as g:
-                  head = json.loads(g.readline())
-              fid = name[: -len(".ndjson.gz")]
-              if head.get("id") != fid:
-                  raise SystemExit(f"{name}: header id {head.get('id')!r} != {fid!r}")
               sha = hashlib.sha256(data).hexdigest()
               prev = old.get(fid)
               version = 1 if not prev else prev["version"] + (prev["sha256"] != sha)
@@ -65,7 +69,7 @@ jobs:
       # Files first, the manifest last; assets no longer in packs/taqvim/ are deleted.
       - name: Upload
         run: |
-          find packs/taqvim -maxdepth 1 -type f -name '*.ndjson.gz' -print0 |
+          find packs/taqvim -maxdepth 1 -type f \( -name '*.ndjson.gz' -o -name '*.tar.gz' \) -print0 |
             xargs -0 -r gh release upload taqvim --clobber
           gh release upload taqvim taqvim_manifest.json --clobber
           gh release view taqvim --json assets -q '.assets[].name' | while IFS= read -r a; do
