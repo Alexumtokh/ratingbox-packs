@@ -1,5 +1,5 @@
 {
-  "generated": 1797602365,
+  "generated": 1797602747,
   "format": 2,
   "files": [
     {
@@ -34,18 +34,14 @@
     },
     {
       "id": "rahiq_q_meaning",
-      "version": 5,
+      "version": 6,
       "file": "rahiq_q_meaning.ndjson.gz",
-      "sha256": "1210350fe52ab57a7efdfd723b40699a1fcc68d897e5e11b2bf52670c9cd7234",
-      "size": 508532,
+      "sha256": "89ba3047e075ddb5dde4e63e3f4d020c7eecce78b7fc719a8e561782a30adfc4",
+      "size": 509488,
       "kind": "questions",
       "book_id": "8d3c1f52-6b7e-4a8e-9f41-2c5d7e0a9b63",
       "feature": 1,
-      "title": "Ар-Раҳиқул махтум",
-      "legacy": {
-        "id": "rahiq_q_meaning.json",
-        "sha256": "f11d67a0202726fe7a8a5cfe92e018475c188aef00a4d4a825f0448a42c3901d"
-      }
+      "title": "Ар-Раҳиқул махтум"
     },
     {
       "id": "siyrat_q_meaning",
