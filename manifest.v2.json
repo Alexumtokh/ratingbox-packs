@@ -1,5 +1,5 @@
 {
-  "generated": 1797612135,
+  "generated": 1797649978,
   "format": 2,
   "files": [
     {
@@ -116,21 +116,17 @@
     },
     {
       "id": "rahiq",
-      "version": 6,
+      "version": 7,
       "file": "rahiq.ndjson.gz",
-      "sha256": "1867050b1190ff87318caabc9c868216d9d23131facdf075c24473e735b2053a",
-      "size": 937635,
+      "sha256": "5a8c49e6417ad0bdbc929583738dfb5912410fa772312e70b8832e795b79295c",
+      "size": 937650,
       "kind": "book",
       "book_id": "8d3c1f52-6b7e-4a8e-9f41-2c5d7e0a9b63",
       "book_title": "Ар-Раҳиқул махтум",
       "folder": [
         "Тарих"
       ],
-      "title": "Ар-Раҳиқул махтум",
-      "legacy": {
-        "id": "rahiq",
-        "sha256": "9081a7e2dfa526e6b5d5f013824fb3e377315046788dfabe1d616097649f04b1"
-      }
+      "title": "Ар-Раҳиқул махтум"
     },
     {
       "id": "siyrat",
