@@ -1,5 +1,5 @@
 {
-  "generated": 1797649978,
+  "generated": 1797653216,
   "format": 2,
   "files": [
     {
@@ -34,10 +34,10 @@
     },
     {
       "id": "rahiq_q_meaning",
-      "version": 6,
+      "version": 7,
       "file": "rahiq_q_meaning.ndjson.gz",
-      "sha256": "89ba3047e075ddb5dde4e63e3f4d020c7eecce78b7fc719a8e561782a30adfc4",
-      "size": 509488,
+      "sha256": "ec073943a1529e162c5ab2fdcc9b38fd8074d75476bbe03e8cb5abacf6ba4a66",
+      "size": 569656,
       "kind": "questions",
       "book_id": "8d3c1f52-6b7e-4a8e-9f41-2c5d7e0a9b63",
       "feature": 1,
@@ -116,10 +116,10 @@
     },
     {
       "id": "rahiq",
-      "version": 7,
+      "version": 8,
       "file": "rahiq.ndjson.gz",
-      "sha256": "5a8c49e6417ad0bdbc929583738dfb5912410fa772312e70b8832e795b79295c",
-      "size": 937650,
+      "sha256": "188cca95c19818d8249466dee05debc81817330ad45e2c7be29016250af98b14",
+      "size": 967861,
       "kind": "book",
       "book_id": "8d3c1f52-6b7e-4a8e-9f41-2c5d7e0a9b63",
       "book_title": "Ар-Раҳиқул махтум",
